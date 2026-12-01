@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Cadastro de produtos";
+}
+@model Produto
+
+<section class="page-heading">
+    <div class="heading-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SEU ESPAÇO DE GESTÃO</div>
+        <h1>Cadastro de <span>produtos</span></h1>
+        <p>Organize as informações dos produtos da sua instituição com clareza e praticidade.</p>
+    </div>
+    <div class="heading-art" aria-hidden="true">
+        <div class="art-ring art-ring-one"></div>
+        <div class="art-ring art-ring-two"></div>
+        <div class="art-card"><span class="art-card-icon">＋</span><span class="art-card-line"></span><span class="art-card-line short"></span><span class="art-card-tag"></span></div>
+        <span class="art-sparkle sparkle-one">✦</span>
+        <span class="art-sparkle sparkle-two">✧</span>
+    </div>
+</section>
+
+@if (TempData["mensagem"] is string mensagem)
+{
+    <div class="alert feedback-alert" role="status">
+        <span class="feedback-icon" aria-hidden="true">✓</span>
+        <div><strong>Cadastro concluído</strong><span>@mensagem</span></div>
+        <button type="button" class="feedback-close" data-bs-dismiss="alert" aria-label="Fechar aviso">×</button>
+    </div>
+}
+
+<div class="content-grid">
+    <section class="form-card" aria-labelledby="form-title">
+        <div class="card-heading">
+            <div class="card-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12.2V21" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+                <span class="card-kicker">NOVO REGISTRO</span>
+                <h2 id="form-title">Dados do produto</h2>
+                <p>Preencha os campos para adicionar um produto.</p>
+            </div>
+            <span class="required-note"><span>*</span> Obrigatório</span>
+        </div>
+
+        <div class="card-rule"></div>
+        <form asp-controller="Home" asp-action="Salvar" method="post" class="product-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+            <div class="form-field">
+                <label asp-for="Nome" class="form-label">Nome do produto <span>*</span></label>
+                <input asp-for="Nome" class="form-control" placeholder="Ex.: Material didático" autocomplete="off" />
+                <span asp-validation-for="Nome" class="field-validation"></span>
+                <small class="field-hint">Use um nome claro para facilitar a identificação.</small>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Preco" class="form-label">Preço <span>*</span></label>
+                <div class="price-input-wrap">
+                    <span class="currency-prefix" aria-hidden="true">R$</span>
+                    <input asp-for="Preco" class="form-control price-input" inputmode="decimal" placeholder="0,00" aria-label="Preço em reais" />
+                </div>
+                <span asp-validation-for="Preco" class="field-validation"></span>
+                <small class="field-hint">Informe o valor em reais.</small>
+            </div>
+
+            <div class="form-actions">
+                <span class="form-assurance"><span aria-hidden="true">●</span> Informações organizadas para sua equipe.</span>
+                <button type="submit" class="btn btn-primary-action">
+                    Salvar produto
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <aside class="guidance-card" aria-label="Orientações para cadastro">
+        <div class="guidance-topline"><span class="guidance-badge">GUIA RÁPIDO</span><span class="guidance-spark" aria-hidden="true">✦</span></div>
+        <h2>Um bom cadastro começa com o essencial.</h2>
+        <p>Registre os detalhes principais agora. Assim, sua equipe encontra as informações com mais facilidade.</p>
+        <div class="guidance-list">
+            <div class="guidance-item">
+                <span class="guidance-number">01</span>
+                <div><strong>Identifique</strong><span>Escolha um nome direto e fácil de reconhecer.</span></div>
+            </div>
+            <div class="guidance-item">
+                <span class="guidance-number">02</span>
+                <div><strong>Informe o valor</strong><span>Use reais para manter o preço padronizado.</span></div>
+            </div>
+        </div>
+        <div class="guidance-bottom"><span class="guidance-check" aria-hidden="true">✓</span><span>Rápido de preencher, fácil de consultar.</span></div>
+    </aside>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

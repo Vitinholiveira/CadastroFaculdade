@@ -1,0 +1,44 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Entrar";
+}
+
+<section class="page-heading">
+    <div class="heading-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ACESSO RESTRITO</div>
+        <h1>Entrar no <span>portal</span></h1>
+        <p>Identifique-se para acessar o cadastro de produtos.</p>
+    </div>
+</section>
+
+<section class="form-card" aria-labelledby="login-title">
+    <div class="card-heading">
+        <div>
+            <span class="card-kicker">ÁREA DO FUNCIONÁRIO</span>
+            <h2 id="login-title">Acesse sua conta</h2>
+            <p>Use as credenciais fornecidas pela instituição.</p>
+        </div>
+    </div>
+    <div class="card-rule"></div>
+    <form asp-controller="Account" asp-action="Login" method="post" class="product-form">
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+        <div class="form-field">
+            <label asp-for="Usuario" class="form-label">Usuário</label>
+            <input asp-for="Usuario" class="form-control" autocomplete="username" autofocus />
+            <span asp-validation-for="Usuario" class="field-validation"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="Senha" class="form-label">Senha</label>
+            <input asp-for="Senha" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="Senha" class="field-validation"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary-action">Entrar</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

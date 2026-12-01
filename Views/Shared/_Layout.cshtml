@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <title>@ViewData["Title"] · CadastroFaculdade</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CadastroFaculdade.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar collapse" id="siteNavigation" aria-label="Navegação principal">
+            <a class="brand-lockup" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark" aria-hidden="true">C</span>
+                <span class="brand-copy">
+                    <strong>Campus<span>+</span></strong>
+                    <small>GESTÃO ACADÊMICA</small>
+                </span>
+            </a>
+
+            <div class="sidebar-section-label">ESPAÇO DE TRABALHO</div>
+            <nav class="side-nav">
+                <a class="side-nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span>Cadastro de produtos</span>
+                    <span class="nav-indicator" aria-hidden="true"></span>
+                </a>
+                <a class="side-nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Privacy">
+                    <span class="nav-icon nav-icon-shield" aria-hidden="true">◇</span>
+                    <span>Privacidade</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-spacer"></div>
+            <div class="sidebar-note">
+                <span class="note-orb" aria-hidden="true">✦</span>
+                <strong>Seu espaço, mais organizado.</strong>
+                <p>Cadastre e mantenha as informações dos seus produtos em um só lugar.</p>
+            </div>
+            <div class="sidebar-footer">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Ambiente acadêmico</span>
+            </div>
+        </aside>
+
+        <div class="main-column">
+            <header class="topbar">
+                <div class="topbar-start">
+                    <button class="nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavigation" aria-controls="siteNavigation" aria-expanded="false" aria-label="Abrir menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <a class="mobile-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                        <span class="brand-mark" aria-hidden="true">C</span>
+                        <strong>Campus<span>+</span></strong>
+                    </a>
+                    <div class="topbar-context">
+                        <span class="context-eyebrow">ÁREA DE GESTÃO</span>
+                        <span class="context-title">Portal administrativo</span>
+                    </div>
+                </div>
+                <div class="topbar-end">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="topbar-date">@User.Identity.Name</span>
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Sair</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="topbar-date">Acesso de funcionário</span>
+                    }
+                </div>
+            </header>
+
+            <main role="main" class="page-content">
+                @RenderBody()
+            </main>
+
+            <footer class="site-footer">
+                <span>© 2026 Campus+ <span class="footer-divider">·</span> Gestão acadêmica</span>
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacidade e dados</a>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
