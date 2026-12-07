@@ -1,18 +1,93 @@
-# CadastroFaculdade
 
-## Acesso de funcionários
+# Sistema de Cadastro de Produtos
 
-O cadastro de produtos exige login. Na primeira execução, configure as credenciais do funcionário inicial com User Secrets (não coloque a senha no código nem no `appsettings.json`):
+Aplicação web desenvolvida com C# e ASP.NET Core MVC para gerenciamento e cadastro de produtos.
 
-```powershell
-dotnet user-secrets set "BootstrapEmployee:Username" "funcionario" --project CadastroFaculdade.csproj
-dotnet user-secrets set "BootstrapEmployee:Password" "substitua-por-uma-senha-forte" --project CadastroFaculdade.csproj
+## Sobre o projeto
+
+O sistema foi desenvolvido com o objetivo de praticar desenvolvimento web utilizando ASP.NET Core MVC, organização de aplicações em camadas, integração com banco de dados e autenticação de usuários.
+
+## Funcionalidades
+
+- Login de funcionários.
+- Controle de acesso ao cadastro de produtos.
+- Cadastro e gerenciamento de produtos.
+- Integração com banco de dados SQLite.
+- Organização utilizando o padrão MVC.
+
+## Tecnologias utilizadas
+
+- C#
+- ASP.NET Core MVC
+- .NET 8
+- SQLite
+- HTML
+- CSS
+- JavaScript
+
+## Estrutura do projeto
+
+- Controllers: gerenciamento das requisições e regras de aplicação.
+- Models: representação dos dados.
+- Views: interfaces da aplicação.
+- Data: acesso e configuração do banco de dados.
+- wwwroot: arquivos estáticos da aplicação.
+
+## Como executar
+
+1. Clone o repositório:
+
+```bash
+git clone https://github.com/Vitinholiveira/CadastroFaculdade.git
 ```
 
-A senha inicial precisa ter pelo menos 10 caracteres. Depois, execute a aplicação e entre em `/Account/Login`. Em produção, configure `BootstrapEmployee__Username` e `BootstrapEmployee__Password` como variáveis de ambiente protegidas.
+2. Entre na pasta:
 
-Ao iniciar a aplicação, as credenciais configuradas são sincronizadas com a conta de funcionário correspondente no SQLite. Para trocar usuário ou senha, atualize os User Secrets (localmente) ou as variáveis de ambiente protegidas (produção) e reinicie a aplicação. A senha original nunca é armazenada, apenas seu hash.
+```bash
+cd CadastroFaculdade
+```
+
+3. Configure as credenciais iniciais do funcionário:
+
+```bash
+dotnet user-secrets set "BootstrapEmployee:Username" "funcionario" --project CadastroFaculdade.csproj
+```
+
+```bash
+dotnet user-secrets set "BootstrapEmployee:Password" "SuaSenhaForte123" --project CadastroFaculdade.csproj
+```
+
+4. Restaure as dependências:
+
+```bash
+dotnet restore
+```
+
+5. Execute a aplicação:
+
+```bash
+dotnet run
+```
+
+6. Acesse o endereço local informado pelo terminal e entre na tela de login.
 
 ## Banco de dados
 
-O arquivo `faculdade.db`, definido em `ConnectionStrings:DefaultConnection` no `appsettings.json`, contém os produtos e o hash da senha do funcionário. A senha original não é armazenada.
+O projeto utiliza SQLite para armazenar os dados dos produtos e informações relacionadas à conta do funcionário.
+
+As credenciais iniciais devem ser configuradas utilizando User Secrets, evitando armazenar senhas diretamente no código.
+
+## Aprendizados
+
+- Desenvolvimento web com ASP.NET Core MVC.
+- Programação utilizando C#.
+- Organização de projetos com Controllers, Models e Views.
+- Integração com banco de dados SQLite.
+- Implementação de autenticação.
+- Gerenciamento de configurações sensíveis com User Secrets.
+
+## Autor
+
+Victor Oliveira
+
+GitHub: https://github.com/Vitinholiveira
